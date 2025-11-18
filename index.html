@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image Types Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://www.publicdomainpictures.net/pictures/320000/velka/pastel-gradient-background.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+    .nav-buttons button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .image-section {
+      text-align: center;
+      margin: 40px 0;
+      display: none;
+    }
+    img {
+      max-width: 80%;
+      height: auto;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-buttons">
+    <button onclick="showImage('external')">External</button>
+    <button onclick="showImage('embedded')">Embedded</button>
+    <button onclick="showImage('background')">Background</button>
+  </div>
+
+  <div class="image-section" id="external">
+    <h2>External Image</h2>
+    <img src="https://www.publicdomainpictures.net/pictures/270000/velka/mountain-landscape.jpg" alt="Mountain landscape with clear blue sky and forested hills">
+  </div>
+
+  <div class="image-section" id="embedded">
+    <h2>Embedded Image</h2>
+    <img src="images/coffee-shop.jpg" alt="Interior of a cozy coffee shop with warm lighting and wooden furniture">
+  </div>
+
+  <div class="image-section" id="background">
+    <h2>Background Image</h2>
+    <p>This section uses a pastel gradient background image set via CSS.</p>
+  </div>
+
+  <script>
+    function showImage(type) {
+      document.getElementById('external').style.display = 'none';
+      document.getElementById('embedded').style.display = 'none';
+      document.getElementById('background').style.display = 'none';
+      document.getElementById(type).style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
